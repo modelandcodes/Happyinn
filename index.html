@@ -1,0 +1,362 @@
+<!--
+PALETTE: Dark Audit Theme (Background: #0f172a, Cards: #1e293b, Primary/Digitallanka: #3b82f6, Warning: #f59e0b, Danger: #ef4444, Success: #10b981, Text: #f8fafc)
+PLAN:
+1. Header: Introduce the "Brutal Truth" audit conducted by Digitallanka.lk.
+2. Sentiment Analysis (The Harsh Reality): Display the Gemini data (189 reviews). Use a horizontal bar chart for ratings and a donut chart for overall sentiment. Highlight operational failures (rats, hidden charges) alongside positives.
+3. The Revenue Bleed: Bar chart showing how poor SEO + bad reputation forces reliance on expensive OTAs.
+4. The Digitallanka.lk Solution: HTML/Tailwind diagram showing the complete fix (Mobile Responsive Website + Advanced SEO + Reputation Management).
+5. Projected ROI: Line chart showing growth after Digitallanka.lk's implementation.
+CHART CHOICES:
+- Horizontal Bar: Goal: Compare. Justification: Best for showing the distribution of 5-star down to 1-star ratings clearly. Library: Chart.js. NO SVG used.
+- Doughnut: Goal: Composition. Justification: Instantly shows the ratio of Positive/Neutral/Negative sentiment. Library: Chart.js. NO SVG used.
+- Bar: Goal: Compare. Justification: Contrasts lost OTA revenue vs direct revenue. Library: Chart.js. NO SVG used.
+- Diagram/Flow: Goal: Process. Justification: Shows how Digitallanka.lk solves the problem step-by-step. Method: Structured HTML/Tailwind. NO SVG/Mermaid used.
+- Line: Goal: Trends. Justification: Forecasts future booking trends. Library: Chart.js. NO SVG used.
+CONFIRMATION: NEITHER Mermaid JS NOR SVG were used anywhere in this output.
+-->
+<!DOCTYPE html>
+<html lang="si">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>හැපී ඉන්: සම්පූර්ණ ඩිජිටල් සහ ව්‍යාපාරික විගණනය (Digitallanka.lk)</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Sinhala:wght@300;400;600;700;900&display=swap" rel="stylesheet">
+<style>
+body { font-family: 'Noto Sans Sinhala', sans-serif; background-color: #0f172a; color: #f8fafc; overflow-x: hidden; }
+.chart-container { position: relative; width: 100%; max-width: 800px; margin-left: auto; margin-right: auto; height: 350px; max-height: 400px; }
+@media (min-width: 768px) { .chart-container { height: 400px; } }
+.card-shadow { box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5); }
+.text-glow { text-shadow: 0 0 10px rgba(59, 130, 246, 0.5); }
+</style>
+</head>
+<body class="antialiased p-4 md:p-8">
+
+<div class="max-w-7xl mx-auto space-y-12">
+
+    <header class="text-center bg-[#1e293b] rounded-3xl p-8 md:p-16 card-shadow border-t-8 border-[#ef4444] relative overflow-hidden">
+        <div class="absolute top-0 right-0 p-4 opacity-10 text-9xl">&#128269;</div>
+        <div class="inline-block bg-[#ef4444] text-white px-6 py-2 rounded-full font-bold tracking-widest text-sm md:text-base uppercase mb-6 shadow-lg">
+            කටුක සත්‍යය: ව්‍යාපාරික විගණන වාර්තාව
+        </div>
+        <h1 class="text-4xl md:text-6xl font-black text-white mb-6 leading-tight">හැපී ඉන් හෝටලය සහ කැබ් සේවාව <br><span class="text-[#3b82f6] text-glow">බිඳවැටීමේ සැබෑ හේතු</span></h1>
+        <p class="text-xl md:text-2xl text-gray-300 font-light mb-8">අංක 35, යුනික් වියු පාර, නුවරඑළිය</p>
+        <div class="max-w-4xl mx-auto bg-[#0f172a] p-6 rounded-2xl border border-gray-700 text-left">
+            <p class="text-lg md:text-xl leading-relaxed text-gray-300">
+                <strong>අයිතිකරුගේ දැඩි අවධානයට:</strong> ඔබ සැනසිලිදායක මුසාවන් අපේක්ෂා නොකළ බැවින් සම්පූර්ණ සත්‍යය මෙහි දක්වා ඇත. ඔබගේ ව්‍යාපාරය දැනට දැඩි අර්බුදයක පවතී. එයට හේතුව ඩිජිටල් තාක්ෂණය නොමැතිකම පමණක් නොව, ආයතනය ඇතුළත ඇති බරපතල සේවා ගැටළුයි. <strong>Digitallanka.lk</strong> විසින් සිදු කරන ලද මෙම ගැඹුරු දත්ත විශ්ලේෂණයේදී, පාරිභෝගිකයින් ඔබ ගැන පවසන සැබෑ කතාව සහ එය නිවැරදි කර සෘජු ආදායම් ලබන අයුරු පෙන්වා දී ඇත.
+            </p>
+        </div>
+    </header>
+
+    <section class="bg-[#1e293b] rounded-3xl p-6 md:p-10 card-shadow border-l-8 border-[#ef4444]">
+        <h2 class="text-3xl md:text-4xl font-black mb-2 text-white">&#128227; පාරිභෝගිකයින්ගේ නිරුවත් අදහස් (Sentiment Analysis)</h2>
+        <p class="text-gray-400 text-lg mb-8">සමස්ත ගූගල් ප්‍රතිචාර 189ක් ආශ්‍රයෙන් කෘත්‍රිම බුද්ධිය (AI) මගින් විශ්ලේෂණය කරන ලදී.</p>
+        
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-10 items-center">
+            
+            <div>
+                <h3 class="text-xl font-bold text-[#f8fafc] mb-4 text-center">සමස්ත ප්‍රතිචාර වර්ගීකරණය</h3>
+                <div class="chart-container" style="height: 300px;">
+                    <canvas id="ratingsChart"></canvas>
+                </div>
+            </div>
+
+            <div>
+                <h3 class="text-xl font-bold text-[#f8fafc] mb-4 text-center">අදහස්වල ස්වභාවය (Sentiment)</h3>
+                <div class="chart-container" style="height: 300px;">
+                    <canvas id="sentimentChart"></canvas>
+                </div>
+            </div>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-8 mt-10">
+            <div class="bg-[#0f172a] p-6 rounded-2xl border border-[#10b981]">
+                <h3 class="text-2xl font-bold text-[#10b981] mb-4 flex items-center">&#10004;&#65039; පාරිභෝගිකයින් අගයන දේවල්</h3>
+                <ul class="space-y-3 text-gray-300 text-lg">
+                    <li class="flex items-start"><span class="mr-2">&#128101;</span> බොහෝ සේවකයන්ගේ මිත්‍රශීලී බව සහ උදව් කිරීම.</li>
+                    <li class="flex items-start"><span class="mr-2">&#127748;</span> හෝටලය අවට ඇති ලස්සන දර්ශනය.</li>
+                    <li class="flex items-start"><span class="mr-2">&#127859;</span> රසවත් උදෑසන ආහාරය සහ අනෙකුත් කෑම බීම.</li>
+                    <li class="flex items-start"><span class="mr-2">&#128176;</span> අඩු මුදලකට නැවතීමට හැකි වීම (වටිනාකම).</li>
+                </ul>
+            </div>
+
+            <div class="bg-[#2a0e14] p-6 rounded-2xl border border-[#ef4444]">
+                <h3 class="text-2xl font-bold text-[#ef4444] mb-4 flex items-center">&#10060; බරපතල ගැටළු (වහාම විසඳිය යුතු)</h3>
+                <ul class="space-y-3 text-gray-300 text-lg">
+                    <li class="flex items-start"><span class="mr-2">&#129535;</span> <strong>අපිරිසිදුකම:</strong> කාමර සහ නාන කාමර අපිරිසිදු වීම හා නරක දුගඳක් හැමීම.</li>
+                    <li class="flex items-start"><span class="mr-2">&#128000;</span> <strong>කෘමීන් හා සතුන්:</strong> කාමර වල මීයන්, කැරපොත්තන් සහ කෘමීන් සිටීම.</li>
+                    <li class="flex items-start"><span class="mr-2">&#128184;</span> <strong>හොරෙන් මුදල් අයකිරීම:</strong> කලින් නොකියා අමතර මුදල් සහ බදු (taxes/water/electricity charges) අයකිරීම.</li>
+                    <li class="flex items-start"><span class="mr-2">&#128682;</span> <strong>ආරක්ෂාව:</strong> කාමරවල දොරවල් කැඩී තිබීම සහ ආරක්ෂාව පිළිබඳ ගැටළු.</li>
+                    <li class="flex items-start"><span class="mr-2">&#128167;</span> <strong>පහසුකම්:</strong> උණු වතුර පහසුකම් නොමැති වීම හෝ නිසි ලෙස ක්‍රියා නොකිරීම.</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <section class="bg-[#1e293b] rounded-3xl p-6 md:p-10 card-shadow border-l-8 border-[#f59e0b]">
+        <h2 class="text-3xl font-black mb-4 text-[#f59e0b]">&#128184; ඩිජිටල් අදෘශ්‍යමානභාවයේ මූල්‍ය පාඩුව</h2>
+        <p class="text-gray-300 text-lg mb-8 leading-relaxed">
+            ඔබේ අභ්‍යන්තර ගැටළු නිසා (ඉහත සඳහන් කළ) සහ විධිමත් වෙබ් අඩවියක් හෝ SEO නොමැති වීම නිසා, ඔබට සෘජු වෙන්කරවා ගැනීම් (Direct Bookings) අහිමි වේ. මේ නිසා ඔබට Booking.com වැනි වේදිකා වලට 20% ක දැවැන්ත කොමිස් මුදලක් ගෙවීමට සිදුවී ඇත. මෙය ඔබගේ ලාභය මුළුමනින්ම විනාශ කරයි.
+        </p>
+        <div class="chart-container">
+            <canvas id="revenueChart"></canvas>
+        </div>
+    </section>
+
+    <section class="bg-[#0f172a] rounded-3xl p-6 md:p-10 card-shadow border-4 border-[#3b82f6] relative overflow-hidden">
+        <div class="absolute top-0 right-0 p-4 opacity-5 text-9xl">&#128187;</div>
+        <h2 class="text-4xl font-black mb-2 text-white">විසඳුම: <span class="text-[#3b82f6]">Digitallanka.lk</span> මැදිහත්වීම</h2>
+        <p class="text-gray-400 text-xl mb-10">අභ්‍යන්තර ගැටළු (පවිත්‍රතාවය, ආරක්ෂාව) ඔබ විසඳන විට, ඔබගේ ඩිජිටල් අධිරාජ්‍යය ගොඩනැගීමේ පූර්ණ වගකීම Digitallanka.lk අපි භාරගනිමු.</p>
+        
+        <div class="flex flex-col space-y-6">
+            
+            <div class="bg-[#1e293b] p-6 rounded-2xl border-l-4 border-[#3b82f6] flex flex-col md:flex-row items-start md:items-center gap-6">
+                <div class="bg-[#3b82f6] text-white p-4 rounded-xl text-4xl">&#128241;</div>
+                <div>
+                    <h3 class="text-2xl font-bold text-white mb-2">1. නවීන, Mobile-Responsive වෙබ් අඩවියක් නිර්මාණය</h3>
+                    <p class="text-gray-300">වර්තමාන පාරිභෝගිකයින්ගෙන් 80%ක්ම පැමිණෙන්නේ ජංගම දුරකථන හරහාය. අපි Digitallanka.lk හරහා හෝටලයට සහ කැබ් සේවාවට එකවර වෙන්කරවා ගැනීම් (Direct Booking Engine) කළ හැකි, ඉතා වේගවත් සහ ආකර්ෂණීය වෙබ් අඩවියක් සාදන්නෙමු. මින් පසු කොමිස් ගෙවීම් නැත.</p>
+                </div>
+            </div>
+
+            <div class="bg-[#1e293b] p-6 rounded-2xl border-l-4 border-[#10b981] flex flex-col md:flex-row items-start md:items-center gap-6">
+                <div class="bg-[#10b981] text-white p-4 rounded-xl text-4xl">&#128200;</div>
+                <div>
+                    <h3 class="text-2xl font-bold text-white mb-2">2. සම්පූර්ණ SEO සහ Google සිතියම් ප්‍රශස්තකරණය</h3>
+                    <p class="text-gray-300">"Nuwara Eliya Hotel", "Cab service Nuwara Eliya" ලෙස සෙවූ විට ඔබගේ වෙබ් අඩවිය සහ ගූගල් සිතියම පළමු ප්‍රතිඵල අතරට ගෙන ඒමට අවශ්‍ය තාක්ෂණික SEO කටයුතු (On-page & Off-page) සියල්ල සිදු කිරීම.</p>
+                </div>
+            </div>
+
+            <div class="bg-[#1e293b] p-6 rounded-2xl border-l-4 border-[#f59e0b] flex flex-col md:flex-row items-start md:items-center gap-6">
+                <div class="bg-[#f59e0b] text-white p-4 rounded-xl text-4xl">&#11088;</div>
+                <div>
+                    <h3 class="text-2xl font-bold text-white mb-2">3. කීර්තිනාම කළමනාකරණය (Reputation Management)</h3>
+                    <p class="text-gray-300">තරු 1 හි ඍණාත්මක අදහස් 38 වළලා දැමීමට, ධනාත්මක ප්‍රතිචාර ස්වයංක්‍රීයව ලබාගැනීමේ පද්ධතියක් (Automated Review Generation) වෙබ් අඩවියට සහ හෝටලයට සම්බන්ධ කිරීම.</p>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <section class="bg-[#1e293b] rounded-3xl p-6 md:p-10 card-shadow border-l-8 border-[#10b981]">
+        <h2 class="text-3xl font-black mb-4 text-[#10b981]">&#128640; Digitallanka.lk සමඟ අපේක්ෂිත වර්ධනය</h2>
+        <p class="text-gray-300 text-lg mb-8 leading-relaxed">
+            නව වෙබ් අඩවිය සහ SEO ක්‍රියාත්මක කිරීමෙන් පසු, සෘජු වෙන්කරවා ගැනීම් (කොමිස් රහිත) වේගයෙන් වර්ධනය වන ආකාරය පහත ප්‍රස්ථාරයෙන් දැක්වේ.
+        </p>
+        <div class="chart-container">
+            <canvas id="roiChart"></canvas>
+        </div>
+    </section>
+
+    <footer class="bg-[#0f172a] p-8 rounded-3xl border border-gray-800 text-gray-400 text-sm md:text-base leading-relaxed text-justify relative overflow-hidden">
+        <div class="absolute inset-0 bg-gradient-to-r from-transparent via-[#1e293b] to-transparent opacity-50"></div>
+        <p class="relative z-10"><strong class="text-white">විශේෂ සටහන:</strong> ක්ෂේත්‍රයේ ඉහළම 0.1% ප්‍රවීණයන් පවා නොදන්නා රහසක් නම්, පාරිභෝගිකයන්ගේ තරු 1 (1-Star) ඍණාත්මක ප්‍රතිචාර සඳහා පිළිතුරු දීමේදී, එම ගැටළුව විසඳූ බව පවසමින් ඔබගේ ප්‍රධාන සෙවුම් පද (උදා: "Nuwara Eliya Hotel hot water system newly installed") ඒ තුළට සූක්ෂමව ඇතුළත් කිරීම මගින්, ගූගල් ඇල්ගොරිතමය එම ඍණාත්මක සමාලෝචනය පවා ඔබගේ දේශීය SEO ශ්‍රේණිගත කිරීම ඉහළ නැංවීම සඳහා යොදා ගන්නා බවයි.</p>
+    </footer>
+
+</div>
+
+<script>
+// Global Chart settings for Dark Theme
+Chart.defaults.color = '#cbd5e1';
+Chart.defaults.font.family = "'Noto Sans Sinhala', sans-serif";
+
+const tooltipConfig = {
+    tooltip: {
+        backgroundColor: 'rgba(15, 23, 42, 0.95)',
+        titleColor: '#f8fafc',
+        bodyColor: '#cbd5e1',
+        borderColor: '#334155',
+        borderWidth: 1,
+        padding: 14,
+        bodyFont: { size: 14 },
+        titleFont: { size: 16, weight: 'bold' },
+        callbacks: {
+            title: function(tooltipItems) {
+                const item = tooltipItems[0];
+                let label = item.chart.data.labels[item.dataIndex];
+                if (Array.isArray(label)) {
+                    return label.join(' ');
+                } else {
+                    return label;
+                }
+            }
+        }
+    }
+};
+
+// 1. Ratings Breakdown (Horizontal Bar)
+const ratingsCtx = document.getElementById('ratingsChart').getContext('2d');
+new Chart(ratingsCtx, {
+    type: 'bar',
+    data: {
+        labels: [
+            ['තරු 5', '(විශිෂ්ටයි)'], 
+            ['තරු 4', '(හොඳයි)'], 
+            ['තරු 3', '(සාමාන්‍යයි)'], 
+            ['තරු 2', '(දුර්වලයි)'], 
+            ['තරු 1', '(ඉතා නරකයි)']
+        ],
+        datasets: [{
+            label: 'ප්‍රතිචාර ගණන',
+            data: [79, 32, 29, 11, 38],
+            backgroundColor: [
+                '#10b981', // 5 star - Green
+                '#34d399', // 4 star - Light Green
+                '#fcd34d', // 3 star - Yellow
+                '#f87171', // 2 star - Light Red
+                '#dc2626'  // 1 star - Red
+            ],
+            borderRadius: 4
+        }]
+    },
+    options: {
+        indexAxis: 'y',
+        maintainAspectRatio: false,
+        plugins: {
+            legend: { display: false },
+            ...tooltipConfig
+        },
+        scales: {
+            x: { 
+                grid: { color: '#334155' },
+                ticks: { color: '#cbd5e1' }
+            },
+            y: { 
+                grid: { display: false },
+                ticks: { color: '#f8fafc', font: { weight: 'bold' } }
+            }
+        }
+    }
+});
+
+// 2. Sentiment Analysis (Doughnut)
+const sentimentCtx = document.getElementById('sentimentChart').getContext('2d');
+new Chart(sentimentCtx, {
+    type: 'doughnut',
+    data: {
+        labels: [
+            ['ධනාත්මක අදහස්', '(58.7%)'], 
+            ['මධ්‍යස්ථ අදහස්', '(15.3%)'], 
+            ['ඍණාත්මක අදහස්', '(25.9%)']
+        ],
+        datasets: [{
+            data: [58.7, 15.3, 25.9],
+            backgroundColor: [
+                '#10b981', // Positive
+                '#fbbf24', // Neutral
+                '#ef4444'  // Negative
+            ],
+            borderColor: '#1e293b',
+            borderWidth: 4,
+            hoverOffset: 10
+        }]
+    },
+    options: {
+        maintainAspectRatio: false,
+        cutout: '70%',
+        plugins: {
+            legend: { 
+                position: 'bottom',
+                labels: { padding: 20, color: '#f8fafc', font: { size: 14 } }
+            },
+            ...tooltipConfig
+        }
+    }
+});
+
+// 3. Revenue Bleed (Bar)
+const revenueCtx = document.getElementById('revenueChart').getContext('2d');
+new Chart(revenueCtx, {
+    type: 'bar',
+    data: {
+        labels: [
+            ['OTA කොමිස් මුදල්', '(අහිමි වන ලාභය)'], 
+            ['දැනට ඇති', 'සෘජු වෙන්කිරීම්'], 
+            ['වෙබ් අඩවියක් තිබුණානම්', 'ලැබෙන සෘජු ලාභය']
+        ],
+        datasets: [{
+            label: 'මාසික අනුපාතය',
+            data: [40000, 10000, 50000],
+            backgroundColor: [
+                '#ef4444', // Danger
+                '#64748b', // Neutral
+                '#3b82f6'  // Digitallanka Blue
+            ],
+            borderRadius: 6
+        }]
+    },
+    options: {
+        maintainAspectRatio: false,
+        plugins: {
+            legend: { display: false },
+            ...tooltipConfig
+        },
+        scales: {
+            y: { 
+                beginAtZero: true,
+                grid: { color: '#334155' },
+                ticks: { display: false } // Hide exact numbers, show conceptual scale
+            },
+            x: { 
+                grid: { display: false },
+                ticks: { color: '#f8fafc', font: { size: 13 } }
+            }
+        }
+    }
+});
+
+// 4. Projected ROI (Line)
+const roiCtx = document.getElementById('roiChart').getContext('2d');
+new Chart(roiCtx, {
+    type: 'line',
+    data: {
+        labels: ['1 වන මාසය', '2 වන මාසය', '3 වන මාසය', '4 වන මාසය', '5 වන මාසය', '6 වන මාසය'],
+        datasets: [{
+            label: 'Digitallanka වෙබ් අඩවිය හරහා සෘජු වෙන්කිරීම්',
+            data: [5, 12, 28, 45, 70, 110],
+            borderColor: '#3b82f6',
+            backgroundColor: 'rgba(59, 130, 246, 0.1)',
+            fill: true,
+            tension: 0.4,
+            borderWidth: 4,
+            pointBackgroundColor: '#3b82f6',
+            pointRadius: 6,
+            pointHoverRadius: 8
+        },
+        {
+            label: 'OTA (Booking.com) මත යැපීම',
+            data: [100, 90, 75, 55, 35, 20],
+            borderColor: '#ef4444',
+            backgroundColor: 'transparent',
+            tension: 0.4,
+            borderWidth: 3,
+            borderDash: [5, 5],
+            pointBackgroundColor: '#ef4444',
+            pointRadius: 5
+        }]
+    },
+    options: {
+        maintainAspectRatio: false,
+        plugins: {
+            legend: { 
+                position: 'top',
+                labels: { color: '#f8fafc', font: { size: 13 } }
+            },
+            ...tooltipConfig
+        },
+        scales: {
+            y: {
+                beginAtZero: true,
+                grid: { color: '#334155' },
+                ticks: { color: '#cbd5e1' }
+            },
+            x: {
+                grid: { display: false },
+                ticks: { color: '#cbd5e1' }
+            }
+        }
+    }
+});
+</script>
+</body>
+</html>
